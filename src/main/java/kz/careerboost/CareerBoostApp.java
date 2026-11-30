@@ -1,9 +1,18 @@
 package kz.careerboost;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
-import kz.careerboost.model.*;
-import kz.careerboost.patterns.*;
+import kz.careerboost.model.Application;
+import kz.careerboost.model.CandidateProfile;
+import kz.careerboost.model.Job;
+import kz.careerboost.patterns.NotificationFactory;
+import kz.careerboost.patterns.ProfileBuilder;
+import kz.careerboost.patterns.ProfileVisitor;
+import kz.careerboost.patterns.RecommendationStrategy;
 
 public class CareerBoostApp {
     private final Map<String, String> users = new HashMap<>();
@@ -14,9 +23,12 @@ public class CareerBoostApp {
 
     private String id() { return "CB-" + ids.getAndIncrement(); }
     public String register(String email, String password) {
-        if (email == null || !email.contains("@") || password == null || password.length() < 6)
+        if (email == null || !email.contains("@") || password == null || password.length() < 6) {
             throw new IllegalArgumentException("Email немесе құпиясөз талапқа сай емес");
-        if (users.containsKey(email)) throw new IllegalArgumentException("Бұл email тіркелген");
+        }
+        if (users.containsKey(email)) {
+            throw new IllegalArgumentException("Бұл email тіркелген");
+        }
         users.put(email, password); return email;
     }
     public boolean login(String email, String password) {
@@ -24,7 +36,9 @@ public class CareerBoostApp {
     }
     public CandidateProfile createProfile(String name, String profession, List<String> skills) {
         CandidateProfile p = new ProfileBuilder().id(id()).name(name).profession(profession).build();
-        if (skills != null && !skills.isEmpty()) p.setSkills(skills);
+        if (skills != null && !skills.isEmpty()) {
+            p.setSkills(skills);
+        }
         profiles.put(p.getId(), p); return p;
     }
     public Job publishJob(String title, String company, String skill, int salary) {
@@ -35,21 +49,28 @@ public class CareerBoostApp {
         return jobs.values().stream().filter(j -> j.requiredSkill().equalsIgnoreCase(skill)).toList();
     }
     public Application apply(String candidateId, String jobId) {
-        if (!profiles.containsKey(candidateId) || !jobs.containsKey(jobId))
+        if (!profiles.containsKey(candidateId) || !jobs.containsKey(jobId)) {
             throw new IllegalArgumentException("Кандидат немесе вакансия табылмады");
+        }
         boolean duplicate = applications.values().stream().anyMatch(a ->
                 a.getCandidateId().equals(candidateId) && a.getJobId().equals(jobId) && a.getStatus() == Application.Status.SENT);
-        if (duplicate) throw new IllegalArgumentException("Өтінім бұрын жіберілген");
+        if (duplicate) {
+            throw new IllegalArgumentException("Өтінім бұрын жіберілген");
+        }
         Application a = new Application(id(), candidateId, jobId); applications.put(a.getId(), a); return a;
     }
     public Application withdraw(String applicationId) {
         Application a = applications.get(applicationId);
-        if (a == null) throw new IllegalArgumentException("Өтінім табылмады");
+        if (a == null) {
+            throw new IllegalArgumentException("Өтінім табылмады");
+        }
         a.withdraw(); return a;
     }
     public List<Job> recommend(String candidateId) {
         CandidateProfile p = profiles.get(candidateId);
-        if (p == null) throw new IllegalArgumentException("Профиль табылмады");
+        if (p == null) {
+            throw new IllegalArgumentException("Профиль табылмады");
+        }
         return new RecommendationStrategy.SkillMatch().recommend(p, listJobs());
     }
     public String interviewInvite(String email, String date, boolean useSms) {
@@ -58,7 +79,9 @@ public class CareerBoostApp {
     }
     public String profileReport(String candidateId) {
         CandidateProfile p = profiles.get(candidateId);
-        if (p == null) throw new IllegalArgumentException("Профиль табылмады");
+        if (p == null) {
+            throw new IllegalArgumentException("Профиль табылмады");
+        }
         return new ProfileVisitor.SkillCountVisitor().visit(p);
     }
     public CandidateProfile getProfile(String id) { return profiles.get(id); }

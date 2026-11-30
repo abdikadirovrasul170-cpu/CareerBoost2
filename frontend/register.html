@@ -1,0 +1,221 @@
+
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тіркелу | CareerBoost</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="register-layout">
+
+    <!-- LEFT SIDE -->
+    <section class="register-info">
+
+        <a href="index.html" class="register-logo">
+            CareerBoost<span>.</span>
+        </a>
+
+        <div class="info-content">
+            <span class="info-tag">YOUR FUTURE STARTS NOW</span>
+
+            <h1>
+                Болашағыңды<br>
+                <span>өзің құр.</span>
+            </h1>
+
+            <p>
+                CareerBoost көмегімен кәсіби резюме жаса,
+                өз қабілетіңді көрсет және жаңа мансаптық
+                мүмкіндіктерге қол жеткіз.
+            </p>
+
+            <div class="info-benefits">
+                <div>✓ Кәсіби резюме құрастыру</div>
+                <div>✓ Заманауи дизайн шаблондары</div>
+                <div>✓ Мансаптық мүмкіндіктер</div>
+            </div>
+        </div>
+
+        <div class="info-bottom">
+            © 2026 CareerBoost
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDE -->
+    <section class="register-form-side">
+
+        <div class="register-form-container">
+
+            <div class="form-top">
+                <span>ЖАҢА АККАУНТ</span>
+                <h2>Тіркелу</h2>
+                <p>Платформаны пайдалану үшін деректеріңді енгіз.</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="field">
+                    <label for="name">Толық аты-жөні</label>
+                    <input type="text" id="name"
+                        placeholder="Мысалы: Асан Әлиев" required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email мекенжайы</label>
+                    <input type="email" id="email"
+                        placeholder="name@example.com" required>
+                </div>
+
+                <div class="field">
+                    <label for="role">Сіз кімсіз?</label>
+                    <select id="role" required>
+                        <option value="">Аккаунт түрін таңдаңыз</option>
+                        <option value="CANDIDATE">Жұмыс іздеуші</option>
+                        <option value="EMPLOYER">Жұмыс беруші</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="password">Құпиясөз</label>
+                    <div class="password-field">
+                        <input type="password" id="password"
+                            placeholder="Кемінде 8 таңба"
+                            minlength="8" required>
+                        <button type="button"
+                            class="show-password"
+                            data-target="password">Көрсету</button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="confirmPassword">Құпиясөзді растау</label>
+                    <div class="password-field">
+                        <input type="password" id="confirmPassword"
+                            placeholder="Құпиясөзді қайталаңыз" required>
+                        <button type="button"
+                            class="show-password"
+                            data-target="confirmPassword">Көрсету</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="register-submit">
+                    Аккаунт ашу <span>→</span>
+                </button>
+
+                <p id="message" class="register-message"></p>
+
+            </form>
+
+            <div class="login-question">
+                Аккаунтыңыз бар ма?
+                <a href="login.html">Жүйеге кіру</a>
+            </div>
+
+            <a href="index.html" class="return-home">
+                ← Басты бетке қайту
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+    // Құпиясөзді көрсету
+    document.querySelectorAll(".show-password").forEach(button => {
+        button.addEventListener("click", () => {
+            const input = document.getElementById(button.dataset.target);
+
+            if (input.type === "password") {
+                input.type = "text";
+                button.textContent = "Жасыру";
+            } else {
+                input.type = "password";
+                button.textContent = "Көрсету";
+            }
+        });
+    });
+
+    // Форманы тексеру
+    document.getElementById("registerForm")
+        .addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const role = document.getElementById("role").value;
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const message = document.getElementById("message");
+
+            message.className = "register-message";
+
+            if (!name || !email || !role) {
+                message.textContent = "Барлық өрісті толтырыңыз!";
+                message.classList.add("error");
+                return;
+            }
+
+            if (password.length < 8) {
+                message.textContent = "Құпиясөз кемінде 8 таңбадан тұруы керек!";
+                message.classList.add("error");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                message.textContent = "Құпиясөздер сәйкес келмейді!";
+                message.classList.add("error");
+                return;
+            }
+
+            const submitButton = this.querySelector('button[type="submit"]');
+            if (submitButton) submitButton.disabled = true;
+
+            message.textContent = "Тіркелу орындалып жатыр...";
+
+            try {
+                const response = await fetch("http://localhost:8081/api/auth/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify({
+                        fullName: name,
+                        email: email,
+                        password: password,
+                        role: role
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Тіркелу сәтсіз аяқталды.");
+                }
+
+                message.textContent =
+                    "Тіркелу сәтті аяқталды! Қош келдіңіз, " + data.fullName + "!";
+                message.classList.add("success");
+
+                this.reset();
+
+            } catch (error) {
+                message.textContent = error.message ||
+                    "Сервермен байланысу мүмкін болмады.";
+                message.classList.add("error");
+            } finally {
+                if (submitButton) submitButton.disabled = false;
+            }
+        });
+</script>
+
+</body>
+</html>

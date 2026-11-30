@@ -1,8 +1,11 @@
 package kz.careerboost;
 
 import java.util.List;
-import kz.careerboost.model.*;
-import kz.careerboost.patterns.*;
+import kz.careerboost.model.Application;
+import kz.careerboost.model.CandidateProfile;
+import kz.careerboost.model.Job;
+import kz.careerboost.patterns.LegacyResumeAdapter;
+import kz.careerboost.patterns.ResumeReviewTemplate;
 
 public class Demo {
     public static void main(String[] args) {

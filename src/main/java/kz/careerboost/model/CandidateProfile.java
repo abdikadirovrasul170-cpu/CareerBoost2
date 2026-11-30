@@ -20,8 +20,9 @@ public class CandidateProfile {
     public String getProfession() { return profession; }
     public List<String> getSkills() { return List.copyOf(skills); }
     public void setSkills(List<String> newSkills) {
-        if (newSkills == null || newSkills.isEmpty() || newSkills.stream().anyMatch(s -> s == null || s.isBlank()))
+        if (newSkills == null || newSkills.isEmpty() || newSkills.stream().anyMatch(s -> s == null || s.isBlank())) {
             throw new IllegalArgumentException("Дағдылар бос болмауы керек");
+        }
         skills.clear();
         skills.addAll(newSkills);
     }

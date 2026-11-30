@@ -1,0 +1,616 @@
+
+/* =========================
+   CAREERBOOST - MAIN STYLE
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f6ff;
+    color: #172033;
+}
+
+/* MAIN PAGE */
+
+.home-page {
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 15%, rgba(124, 92, 255, 0.12), transparent 30%),
+        linear-gradient(135deg, #ffffff 0%, #f4f3ff 100%);
+}
+
+/* HEADER */
+
+.home-header {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 28px 35px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.home-logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    text-decoration: none;
+    color: #6547e8;
+}
+
+.home-header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.home-header nav a {
+    text-decoration: none;
+    color: #343b50;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.home-header nav a:hover {
+    color: #7655ed;
+}
+
+.home-header nav .nav-register {
+    padding: 13px 25px;
+    color: white;
+    background: linear-gradient(135deg, #7655ed, #5637d5);
+    border-radius: 12px;
+    box-shadow: 0 7px 18px rgba(101, 71, 232, 0.22);
+}
+
+.home-header nav .nav-register:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(101, 71, 232, 0.3);
+}
+
+/* HERO SECTION */
+
+.home-hero {
+    max-width: 1250px;
+    margin: auto;
+    padding: 115px 35px 125px;
+    text-align: center;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 10px 18px;
+    margin-bottom: 27px;
+
+    border: 1px solid #e2dafa;
+    border-radius: 30px;
+
+    color: #7655ed;
+    background: #f0edff;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.home-hero h1 {
+    font-size: clamp(44px, 7vw, 76px);
+    line-height: 1.13;
+    font-weight: 800;
+    letter-spacing: -3px;
+    color: #182039;
+}
+
+.home-hero h1 span {
+    background: linear-gradient(90deg, #7655ed, #a16cf5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.home-hero p {
+    max-width: 610px;
+    margin: 27px auto 35px;
+
+    color: #737b90;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* BUTTONS */
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 17px 35px;
+
+    border-radius: 13px;
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: all 0.3s ease;
+}
+
+.primary-button {
+    color: white;
+    background: linear-gradient(135deg, #7958ef, #5637d5);
+    box-shadow: 0 10px 25px rgba(101, 71, 232, 0.25);
+}
+
+.primary-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(101, 71, 232, 0.35);
+}
+
+.secondary-button {
+    color: #6547e8;
+    background: white;
+    border: 1px solid #ded8f7;
+}
+
+.secondary-button:hover {
+    background: #f0edff;
+    transform: translateY(-4px);
+}
+
+/* FEATURES */
+
+.features {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 30px 100px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    position: relative;
+    padding: 35px 30px;
+    min-height: 210px;
+
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #e9e7f5;
+    border-radius: 20px;
+
+    box-shadow: 0 10px 35px rgba(35, 30, 80, 0.04);
+
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-9px);
+    border-color: #c8baff;
+    box-shadow: 0 18px 40px rgba(90, 65, 180, 0.12);
+}
+
+.feature-card span {
+    display: inline-flex;
+    width: 43px;
+    height: 43px;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    color: #7655ed;
+    background: #f0edff;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.feature-card h2 {
+    margin-top: 22px;
+    margin-bottom: 12px;
+
+    font-size: 20px;
+    font-weight: 700;
+    color: #202942;
+}
+
+.feature-card p {
+    color: #7c8497;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.home-footer {
+    padding: 27px 20px;
+    text-align: center;
+
+    color: #9298a9;
+    border-top: 1px solid #e9e7f2;
+
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .home-header {
+        padding: 22px 20px;
+    }
+
+    .home-logo {
+        font-size: 23px;
+    }
+
+    .home-header nav {
+        gap: 15px;
+    }
+
+    .home-hero {
+        padding: 85px 22px 90px;
+    }
+
+    .home-hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .home-hero p {
+        font-size: 15px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        padding: 0 22px 70px;
+    }
+
+    .feature-card {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .home-header {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .home-header nav {
+        gap: 13px;
+    }
+
+    .home-header nav a {
+        font-size: 12px;
+    }
+
+    .home-header nav .nav-register {
+        padding: 11px 16px;
+    }
+
+    .primary-button,
+    .secondary-button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ===== CAREERBOOST NEW REGISTER DESIGN ===== */
+
+.register-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    background: #fff;
+    font-family: 'Inter', sans-serif;
+}
+
+/* LEFT PANEL */
+
+.register-info {
+    min-height: 100vh;
+    padding: 45px 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    color: white;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,.17), transparent 30%),
+        linear-gradient(145deg, #332078, #6547e8 55%, #9274f5);
+}
+
+.register-logo {
+    color: white;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.register-logo span {
+    color: #d7caff;
+}
+
+.info-content {
+    max-width: 480px;
+    margin: 70px auto;
+}
+
+.info-tag {
+    display: inline-block;
+    padding: 9px 14px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.info-content h1 {
+    margin-top: 28px;
+    font-size: clamp(42px, 5vw, 66px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.info-content h1 span {
+    color: #d8caff;
+}
+
+.info-content p {
+    margin-top: 25px;
+    max-width: 390px;
+    color: #e5ddff;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.info-benefits {
+    margin-top: 35px;
+    display: grid;
+    gap: 17px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.info-bottom {
+    color: #d8ceff;
+    font-size: 12px;
+}
+
+/* RIGHT PANEL */
+
+.register-form-side {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 30px;
+    background: #fbfaff;
+}
+
+.register-form-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+.form-top {
+    margin-bottom: 30px;
+}
+
+.form-top > span {
+    color: #7655ed;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.form-top h2 {
+    margin-top: 12px;
+    color: #1d2440;
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.form-top p {
+    margin-top: 10px;
+    color: #8a8fa2;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* INPUTS */
+
+.field {
+    margin-bottom: 19px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #303750;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    height: 50px;
+    padding: 0 15px;
+    border: 1px solid #e6e3f0;
+    border-radius: 10px;
+    outline: none;
+    background: white;
+    color: #252b40;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: #7958ef;
+    box-shadow: 0 0 0 4px rgba(121,88,239,.09);
+}
+
+.field input::placeholder {
+    color: #afb2c0;
+}
+
+/* PASSWORD */
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 85px;
+}
+
+.show-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #7655ed;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* BUTTON */
+
+.register-submit {
+    width: 100%;
+    height: 53px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 11px;
+    color: white;
+    background: linear-gradient(110deg, #7655ed, #5637d5);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 9px 20px rgba(101,71,232,.2);
+}
+
+.register-submit span {
+    margin-left: 8px;
+    font-size: 18px;
+}
+
+.register-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 25px rgba(101,71,232,.3);
+}
+
+/* FOOTER */
+
+.register-message {
+    margin-top: 12px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.register-message.error {
+    color: #dc3545;
+}
+
+.register-message.success {
+    color: #16834a;
+}
+
+.login-question {
+    margin-top: 27px;
+    text-align: center;
+    color: #858ba0;
+    font-size: 12px;
+}
+
+.login-question a {
+    margin-left: 5px;
+    color: #7655ed;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.return-home {
+    display: block;
+    margin-top: 25px;
+    text-align: center;
+    color: #9297a8;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.return-home:hover {
+    color: #7655ed;
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+    .register-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .register-info {
+        min-height: auto;
+        padding: 30px;
+    }
+
+    .info-content {
+        margin: 55px 0 30px;
+    }
+
+    .info-content h1 {
+        font-size: 42px;
+    }
+
+    .info-bottom {
+        display: none;
+    }
+
+    .register-form-side {
+        padding: 45px 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .register-info {
+        padding: 25px 22px;
+    }
+
+    .info-content h1 {
+        font-size: 36px;
+    }
+
+    .form-top h2 {
+        font-size: 29px;
+    }
+}
