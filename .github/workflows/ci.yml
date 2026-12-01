@@ -22,7 +22,7 @@ jobs:
           cache: maven
 
       - name: Run tests
-        run: mvn clean test
+       run: mvn -B -f webapp/pom.xml clean test
 
       - name: Build project
         run: mvn package -DskipTests
