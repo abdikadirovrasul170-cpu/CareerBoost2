@@ -21,8 +21,5 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Run tests
-       run: mvn -B -f webapp/pom.xml clean test
-
-      - name: Build project
-        run: mvn package -DskipTests
+      - name: Run Checkstyle, tests, and package
+        run: mvn -B clean checkstyle:check verify
