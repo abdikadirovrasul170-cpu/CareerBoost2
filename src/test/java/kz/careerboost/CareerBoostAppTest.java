@@ -1,10 +1,16 @@
 package kz.careerboost;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import kz.careerboost.model.*;
-import kz.careerboost.patterns.*;
+import kz.careerboost.model.Application;
+import kz.careerboost.model.CandidateProfile;
+import kz.careerboost.model.Job;
+import kz.careerboost.patterns.LegacyResumeAdapter;
+import kz.careerboost.patterns.ProfileBuilder;
 
 class CareerBoostAppTest {
     @Test void registerAndLogin() {
@@ -16,7 +22,11 @@ class CareerBoostAppTest {
     @Test void duplicateEmailRejected() {
         CareerBoostApp app = new CareerBoostApp();
         app.register("test@mail.kz", "secret1");
-        assertThrows(IllegalArgumentException.class, () -> app.register("test@mail.kz", "secret1"));
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> app.register("test@mail.kz", "secret1")
+        );
+        assertTrue(exception.getMessage().contains("тіркелген"));
     }
     @Test void createProfileAndReport() {
         CareerBoostApp app = new CareerBoostApp();

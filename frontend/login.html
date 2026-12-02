@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кіру | CareerBoost</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="register-layout">
+
+    <!-- LEFT PANEL -->
+    <section class="register-info">
+
+        <a href="index.html" class="register-logo">
+            CareerBoost<span>.</span>
+        </a>
+
+        <div class="info-content">
+
+            <span class="info-tag">WELCOME BACK</span>
+
+            <h1>
+                Қайтадан<br>
+                <span>қош келдің!</span>
+            </h1>
+
+            <p>
+                CareerBoost платформасына кіріп,
+                өз резюмеңді басқар және мансаптық
+                мүмкіндіктеріңді жалғастыр.
+            </p>
+
+            <div class="info-benefits">
+                <div>✓ Резюмеңді басқар</div>
+                <div>✓ Жеке профиліңді жаңарт</div>
+                <div>✓ Мансаптық дамуды жалғастыр</div>
+            </div>
+
+        </div>
+
+        <div class="info-bottom">
+            © 2026 CareerBoost
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT PANEL -->
+    <section class="register-form-side">
+
+        <div class="register-form-container">
+
+            <div class="form-top">
+
+                <span>ЖЕКЕ КАБИНЕТ</span>
+
+                <h2>Жүйеге кіру</h2>
+
+                <p>
+                    Аккаунтыңызға кіру үшін деректеріңізді енгізіңіз.
+                </p>
+
+            </div>
+
+
+            <form id="loginForm">
+
+                <div class="field">
+
+                    <label for="email">
+                        Email мекенжайы
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="name@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="password">
+                        Құпиясөз
+                    </label>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Құпиясөзіңізді енгізіңіз"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="togglePassword"
+                        >
+                            Көрсету
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="register-submit">
+                    Кіру <span>→</span>
+                </button>
+
+                <p id="message" class="register-message"></p>
+
+            </form>
+
+
+            <div class="login-question">
+                Аккаунтыңыз жоқ па?
+                <a href="register.html">Тіркелу</a>
+            </div>
+
+            <a href="index.html" class="return-home">
+                ← Басты бетке қайту
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+    // Құпиясөзді көрсету және жасыру
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+
+    togglePassword.addEventListener("click", function() {
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            togglePassword.textContent = "Жасыру";
+        } else {
+            passwordInput.type = "password";
+            togglePassword.textContent = "Көрсету";
+        }
+
+    });
+
+
+    // Кіру формасын тексеру
+    document.getElementById("loginForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            const message =
+                document.getElementById("message");
+
+            message.className = "register-message";
+
+            if (!email || !password) {
+
+                message.textContent =
+                    "Барлық өрісті толтырыңыз!";
+
+                message.classList.add("error");
+                return;
+
+            }
+
+            message.textContent =
+                "Форма дұрыс толтырылды. Backend-пен кіру әлі қосылмаған.";
+
+            message.classList.add("success");
+
+        });
+
+</script>
+
+</body>
+</html>
